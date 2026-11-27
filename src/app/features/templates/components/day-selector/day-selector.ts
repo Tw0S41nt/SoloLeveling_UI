@@ -1,9 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, model } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-day-selector',
-  styleUrl: './day-selector.scss',
+  imports: [],
   templateUrl: './day-selector.html',
+  styleUrl: './day-selector.scss'
 })
-export class DaySelector {}
+export class DaySelector {
+  selectedDay = model('Monday');
+
+  days = [
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday'
+  ];
+}

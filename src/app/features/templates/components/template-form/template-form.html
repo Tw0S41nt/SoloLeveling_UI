@@ -1,13 +1,35 @@
 <h2>Create / Edit Workout Template</h2>
 
-<app-day-selector></app-day-selector>
+<app-day-selector
+  [(selectedDay)]="selectedDay">
+</app-day-selector>
+
+@if (loading()) {
+  <p>Loading template...</p>
+}
 
 <h3>Available Exercises</h3>
 
 <div class="filters">
-  <button (click)="filter.set('All')">All</button>
-  <button (click)="filter.set('Upper')">Upper</button>
-  <button (click)="filter.set('Lower')">Lower</button>
+
+  <button
+    (click)="filter.set('All')"
+    [class.active]="filter() === 'All'">
+    All
+  </button>
+
+  <button
+    (click)="filter.set('Upper')"
+    [class.active]="filter() === 'Upper'">
+    Upper
+  </button>
+
+  <button
+    (click)="filter.set('Lower')"
+    [class.active]="filter() === 'Lower'">
+    Lower
+  </button>
+
 </div>
 
 <input
@@ -18,23 +40,61 @@
 />
 
 <div class="exercise-list">
-  @for (exercise of filteredExercises(); track exercise.id) {
-    <div class="exercise-item">
-      <strong>{{ exercise.name }}</strong>
-      <p>{{ exercise.muscleGroup }}</p>
 
-      <button
-        (click)="addExercise(exercise)"
-        [disabled]="isSelected(exercise.id)">
-        {{ isSelected(exercise.id) ? 'Added' : 'Add Exercise' }}
-      </button>
-    </div>
-  } @empty {
-    <p>No exercises found.</p>
+  @if (exercisesLoadFailed()) {
+    <p>Unable to load exercises from the database.</p>
+  } @else {
+
+    @for (exercise of filteredExercises(); track exercise.id) {
+
+      <div class="exercise-item">
+
+        <div>
+          <strong>{{ exercise.name }}</strong>
+          <p>{{ exercise.muscleGroup }}</p>
+          <p>{{ exercise.category }}</p>
+        </div>
+
+        <button
+          (click)="addExercise(exercise)"
+          [disabled]="isSelected(exercise.id) ||
+                      loading() ||
+                      saving() ||
+                      loadFailed()">
+
+          {{ isSelected(exercise.id) ? 'Added' : 'Add Exercise' }}
+
+        </button>
+
+      </div>
+
+    } @empty {
+
+      <p>No exercises found.</p>
+
+    }
+
   }
+
 </div>
 
 <app-selected-exercise-list
   [exercises]="templateService.selectedExercises()"
   (remove)="removeExercise($event)">
 </app-selected-exercise-list>
+
+<button
+  class="save-button"
+  (click)="saveTemplate()"
+  [disabled]="saving() ||
+              loading() ||
+              loadFailed() ||
+              exercisesLoadFailed()">
+
+  {{ saving() ? 'Saving...' : 'Save Template' }}
+
+</button>
+
+@if (message()) {
+  <p class="status-message">{{ message() }}</p>
+}
