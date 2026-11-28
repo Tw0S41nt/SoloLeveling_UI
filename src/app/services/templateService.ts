@@ -1,17 +1,17 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
-export interface Exercise {
-  id: number;
+export interface ExerciseSummary {
+  exerciseId: number;
   name: string;
 }
 
 export interface WorkoutTemplate {
-  id: number;
-  day: string;
-  name: string;
-  exercises: Exercise[];
+  templateId: number;
+  dayOfWeek: string;
+  userId: number;
+  exercises: ExerciseSummary[];
 }
 
 @Injectable({
@@ -19,10 +19,12 @@ export interface WorkoutTemplate {
 })
 export class TemplateService {
   private http = inject(HttpClient);
-  private api_url = 'http://localhost:8080/SoloFit/api/templates/allTemplates'
+  private apiUrl = 'http://localhost:8080/SoloFit/api/templates/allTemplates?user_id=1';
+
   getTemplates(): Observable<WorkoutTemplate[]> {
-    return this.http.get<WorkoutTemplate[]>(this.api_url);
+    return this.http.get<WorkoutTemplate[]>(this.apiUrl);
   }
+
   addTemplate(name: string) {
     console.log('Adding template:', name);
   }
