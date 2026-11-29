@@ -14,15 +14,30 @@ export interface WorkoutTemplate {
   exercises: ExerciseSummary[];
 }
 
+export interface TemplateMutationRequest {
+  userId: number;
+  dayOfWeek: string;
+  exerciseIds: number[];
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class TemplateService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:8080/SoloFit/api/templates/allTemplates?user_id=1';
+  private baseUrl = 'http://localhost:8080/SoloFit/api/templates';
+  private userId = 1;
 
   getTemplates(): Observable<WorkoutTemplate[]> {
-    return this.http.get<WorkoutTemplate[]>(this.apiUrl);
+    return this.http.get<WorkoutTemplate[]>(`${this.baseUrl}/allTemplates?user_id=${this.userId}`);
+  }
+
+  createTemplate(payload: TemplateMutationRequest): Observable<WorkoutTemplate> {
+    return this.http.post<WorkoutTemplate>(this.baseUrl, payload);
+  }
+
+  updateTemplate(id: number, payload: TemplateMutationRequest): Observable<WorkoutTemplate> {
+    return this.http.put<WorkoutTemplate>(`${this.baseUrl}/${id}`, payload);
   }
 
   addTemplate(name: string) {

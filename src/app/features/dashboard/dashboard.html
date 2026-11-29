@@ -1,9 +1,18 @@
 <div class="dashboard">
   <h2>Workout Templates</h2>
 
+  <app-template-form
+    [editingTemplate]="selectedTemplate()"
+    (saved)="onSaved()"
+    (cancelEdit)="onCancelEdit()"
+  />
+
   <div class="list">
     @for (tmpl of templates(); track tmpl.templateId) {
-      <app-template-card [template]="tmpl" />
+      <app-template-card
+        [template]="tmpl"
+        (edit)="onEdit($any($event))"
+      />
     }
   </div>
 </div>

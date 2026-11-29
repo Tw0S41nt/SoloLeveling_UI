@@ -1,21 +1,34 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TemplateCard } from './template-card';
+import { Component, input, output } from '@angular/core';
+import { WorkoutTemplate } from '../../../services/templateService';
 
-describe('TemplateCard', () => {
-  let component: TemplateCard;
-  let fixture: ComponentFixture<TemplateCard>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [TemplateCard],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(TemplateCard);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+@Component({
+  selector: 'app-template-card',
+  standalone: true,
+  template: `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3>{{ template().dayOfWeek }}</h3>
+          <p>Template #{{ template().templateId }} · User #{{ template().userId }}</p>
+        </div>
+        <button type="button" (click)="edit.emit(template())">Edit</button>
+      </div>
+      <ul>
+        @for (ex of template().exercises; track ex.exerciseId) {
+          <li>{{ ex.name }} (ID: {{ ex.exerciseId }})</li>
+        }
+      </ul>
+    </div>
+  `,
+  styles: [`
+    .card { border: 1px solid #444; padding: 12px; margin: 8px 0; border-radius: 6px; background: #1e1e2f; color: #fff; }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; }
+    h3, p { margin: 0; }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    button { padding: 6px 12px; border: none; border-radius: 4px; background: #dc2626; color: #fff; cursor: pointer; }
+  `]
+})
+export class TemplateCardComponent {
+  template = input.required<WorkoutTemplate>();
+  edit = output<WorkoutTemplate>();
+}

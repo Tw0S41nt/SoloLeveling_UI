@@ -1,32 +1,40 @@
 import { Component, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop'; // 1. Import toSignal
-import { TemplateService } from '../../services/templateService';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { switchMap } from 'rxjs';
+import { TemplateService, WorkoutTemplate } from '../../services/templateService';
 import { TemplateCardComponent } from '../../shared/components/template-card/template-card';
+import { TemplateFormComponent } from '../templates/components/template-form/template-form';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [TemplateCardComponent],
+  imports: [TemplateCardComponent, TemplateFormComponent],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })
 export class Dashboard {
-  templateService = inject(TemplateService);
-  
-  // 2. Convert the service observable into a signal with an empty initial array
-  templates = toSignal(this.templateService.getTemplates(), { initialValue: [] });
+  private templateService = inject(TemplateService);
+  private refreshTrigger = signal(0);
 
-  newTemplateName = signal('');
+  selectedTemplate = signal<WorkoutTemplate | null>(null);
 
-  onInput(event: Event) {
-    const value = (event.target as HTMLInputElement).value;
-    this.newTemplateName.set(value);
+  templates = toSignal(
+    toObservable(this.refreshTrigger).pipe(
+      switchMap(() => this.templateService.getTemplates())
+    ),
+    { initialValue: [] }
+  );
+
+  onSaved() {
+    this.selectedTemplate.set(null);
+    this.refreshTrigger.update((n) => n + 1);
   }
 
-  addNewTemplate() {
-    if (this.newTemplateName().trim()) {
-      this.templateService.addTemplate(this.newTemplateName());
-      this.newTemplateName.set('');
-    }
+  onEdit(tmpl: WorkoutTemplate) {
+    this.selectedTemplate.set(tmpl);
+  }
+
+  onCancelEdit() {
+    this.selectedTemplate.set(null);
   }
 }
