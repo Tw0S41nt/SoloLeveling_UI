@@ -1,0 +1,43 @@
+<main class="template-detail-page">
+  <div class="top-bar">
+    <a routerLink="/dashboard" class="back-link">← Back to Dashboard</a>
+  </div>
+
+  @if (loading()) {
+    <p class="status-text">Loading template...</p>
+  } @else if (errorMessage()) {
+    <p class="error-text">{{ errorMessage() }}</p>
+  } @else if (template(); as tmpl) {
+    <section class="detail-header">
+      <h1>{{ tmpl.dayOfWeek }} Workout Template</h1>
+      <p class="meta">Template #{{ tmpl.templateId }} • {{ exercises().length }} exercises</p>
+    </section>
+
+    <section class="exercises-section">
+      <h2>Exercises</h2>
+      @if (exercises().length > 0) {
+        <div class="exercise-list">
+          @for (ex of exercises(); track ex.exerciseId) {
+            <app-template-exercise-item [exercise]="ex" />
+          }
+        </div>
+      } @else {
+        <p class="status-text">No exercises in this template.</p>
+      }
+    </section>
+  }
+
+  @if (otherTemplates().length > 0) {
+    <section class="other-templates-section">
+      <h2>Other Templates</h2>
+      <div class="other-grid">
+        @for (other of otherTemplates(); track other.templateId) {
+          <app-template-card
+            [template]="other"
+            (selected)="onSelectTemplate($event)"
+          />
+        }
+      </div>
+    </section>
+  }
+</main>

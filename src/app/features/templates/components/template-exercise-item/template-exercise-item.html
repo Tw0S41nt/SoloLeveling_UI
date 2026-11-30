@@ -1,0 +1,28 @@
+<article class="exercise-item">
+  <div class="exercise-info">
+    <h4>{{ exercise().name }}</h4>
+
+    @if (exercise().primaryMuscle || exercise().bodyPart) {
+      <p class="muscle-tag">
+        {{ exercise().primaryMuscle || exercise().bodyPart }}
+        @if (exercise().secondaryMuscle) {
+          <span> • Secondary: {{ exercise().secondaryMuscle }}</span>
+        }
+      </p>
+    }
+
+    @if (exercise().description) {
+      <p class="description">{{ exercise().description }}</p>
+    }
+  </div>
+
+  @if (exercise().video) {
+    <div class="video-box">
+      <video [src]="exercise().video" controls preload="metadata"></video>
+    </div>
+  } @else if (exercise().image) {
+    <div class="video-box">
+      <img [src]="exercise().image" [alt]="exercise().name" />
+    </div>
+  }
+</article>
