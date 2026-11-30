@@ -21,21 +21,40 @@ export class TemplateService {
   private exercisesUrl =
     'http://localhost:8080/SoloFit/api/exercises';
 
+  private readonly lowerBodyParts = new Set([
+    'legs',
+    'leg',
+    'glutes',
+    'calves',
+    'lower',
+    'lower body',
+  ]);
+
   selectedExercises = signal<Exercise[]>([]);
 
   // Get all available exercises from the database
   getExercises(): Observable<Exercise[]> {
     return this.http.get<ExerciseDto[]>(this.exercisesUrl).pipe(
       map(exercises =>
-        exercises.map(exercise => ({
-          id: String(exercise.exerciseId),
-          name: exercise.name,
-          muscleGroup: exercise.primaryMuscle,
-          category: exercise.bodyPart.toLowerCase() === 'lower'
-            ? 'Lower' as const
-            : 'Upper' as const,
-          imageUrl: exercise.image ?? undefined
-        }))
+        exercises.map(exercise => {
+          const normalizedBodyPart = exercise.bodyPart?.trim().toLowerCase() ?? '';
+          return {
+            id: String(exercise.exerciseId),
+            exerciseId: exercise.exerciseId,
+            name: exercise.name,
+            muscleGroup: exercise.primaryMuscle,
+            category: this.lowerBodyParts.has(normalizedBodyPart)
+              ? ('Lower' as const)
+              : ('Upper' as const),
+            imageUrl: exercise.image ?? undefined,
+            description: exercise.description,
+            image: exercise.image,
+            video: exercise.video,
+            bodyPart: exercise.bodyPart,
+            primaryMuscle: exercise.primaryMuscle,
+            secondaryMuscle: exercise.secondaryMuscle,
+          };
+        })
       )
     );
   }
