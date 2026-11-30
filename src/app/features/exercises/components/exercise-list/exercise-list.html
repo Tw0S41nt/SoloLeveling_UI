@@ -4,6 +4,10 @@
   <app-body-part-filter />
 
   <app-exercise-form (created)="onCreated()" />
+  
+  @if (actionError()) {
+    <p class="error">{{ actionError() }}</p>
+  }
 
   @if (loadError()) {
     <p class="error">Couldn't load exercises. Make sure the SoloFit API is running on port 8080.</p>
@@ -17,7 +21,7 @@
 
   <div class="grid">
     @for (exercise of exercises(); track exercise.exerciseId) {
-      <app-exercise-detail-card [exercise]="exercise" />
+      <app-exercise-detail-card [exercise]="exercise" (remove)="onDelete(exercise)" />
     }
   </div>
 </section>

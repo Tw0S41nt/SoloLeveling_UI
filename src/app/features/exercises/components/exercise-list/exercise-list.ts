@@ -21,6 +21,7 @@ export class ExerciseList {
 
   protected readonly loaded = signal(false);
   protected readonly loadError = signal(false);
+  protected readonly actionError = signal<string | null>(null);
 
   /** Exercises from the API. Starts as [] and is re-fetched after every create or delete. */
   readonly exercises = toSignal(
@@ -47,6 +48,21 @@ export class ExerciseList {
 
   /** Called when the form saves an exercise. */
   protected onCreated(): void {
+    this.actionError.set(null);
     this.reload();
+  }
+
+  /** Asks for confirmation, deletes through the API, then re-fetches the list. */
+  protected onDelete(exercise: Exercise): void {
+    if (!confirm(`Delete "${exercise.name}"?`)) {
+      return;
+    }
+    this.exerciseService.deleteExercise(exercise.exerciseId).subscribe({
+      next: () => {
+        this.actionError.set(null);
+        this.reload();
+      },
+      error: () => this.actionError.set(`Couldn't delete "${exercise.name}". Please try again.`),
+    });
   }
 }

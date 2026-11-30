@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Exercise } from '../../../../shared/models/exercise.model';
 
 /** Presentational card that displays one exercise passed in by its parent. */
@@ -10,4 +10,7 @@ import { Exercise } from '../../../../shared/models/exercise.model';
 })
 export class ExerciseDetailCard {
   readonly exercise = input.required<Exercise>();
+
+  /** Fires when the Delete button is clicked; the parent does the actual delete. */
+  readonly remove = output<void>();
 }

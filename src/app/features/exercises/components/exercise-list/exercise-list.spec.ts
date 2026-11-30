@@ -38,4 +38,21 @@ describe('ExerciseList', () => {
 
     expect(fixture.nativeElement.querySelector('.error')).toBeTruthy();
   });
+
+  
+  it('should DELETE an exercise and then re-fetch the list', async () => {
+    httpTesting.expectOne(URL).flush([{ exerciseId: 1, name: 'Bench Press' }]);
+    await fixture.whenStable();
+    window.confirm = () => true;
+
+    fixture.nativeElement.querySelector('button.delete').click();
+    const request = httpTesting.expectOne(`${URL}/1`);
+    expect(request.request.method).toBe('DELETE');
+    request.flush(null, { status: 204, statusText: 'No Content' });
+    await fixture.whenStable();
+
+    httpTesting.expectOne(URL).flush([]);
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelectorAll('app-exercise-detail-card').length).toBe(0);
+  });
 });

@@ -23,4 +23,13 @@ describe('ExerciseDetailCard', () => {
     const element: HTMLElement = fixture.nativeElement;
     expect(element.querySelector('h3')?.textContent).toContain('Bench Press');
   });
+
+  it('should emit remove when Delete is clicked', () => {
+    let removed = false;
+    fixture.componentInstance.remove.subscribe(() => (removed = true));
+
+    fixture.nativeElement.querySelector('button.delete').click();
+
+    expect(removed).toBe(true);
+  });
 });
