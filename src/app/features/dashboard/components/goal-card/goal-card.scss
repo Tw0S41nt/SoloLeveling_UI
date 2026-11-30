@@ -1,0 +1,30 @@
+.goal-card {
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background-color: #0f172a;
+  color: #f8fafc;
+  padding: 20px;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+h3 {
+  margin: 0;
+  color: #f87171;
+  letter-spacing: 0.05em;
+}
+
+.goal-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 16px 0;
+}
+
+.motivating-line {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
