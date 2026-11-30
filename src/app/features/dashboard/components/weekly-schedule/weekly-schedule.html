@@ -1,0 +1,33 @@
+<section class="schedule-wrapper">
+  <div class="schedule-table">
+    <!-- Left Label Column -->
+    <div class="label-col">
+      <div class="cell header-cell">DAY</div>
+      <div class="cell body-cell">EXERCISES</div>
+    </div>
+
+    <!-- Day Columns -->
+    @if (sortedTemplates().length > 0) {
+      @for (tmpl of sortedTemplates(); track tmpl.templateId) {
+        <div class="day-col">
+          <div class="cell header-cell day-title">{{ tmpl.dayOfWeek }}</div>
+          <div class="cell body-cell">
+            @if (tmpl.exercises.length > 0) {
+              <ul class="exercise-list">
+                @for (ex of tmpl.exercises; track ex.exerciseId) {
+                  <li>{{ ex.name }}</li>
+                }
+              </ul>
+            } @else {
+              <span class="empty-text">No exercises</span>
+            }
+          </div>
+        </div>
+      }
+    } @else {
+      <div class="empty-schedule">
+        No workout days scheduled yet. Click "Create Workout Template" to build your split.
+      </div>
+    }
+  </div>
+</section>
