@@ -34,6 +34,12 @@ export class ExerciseService {
     return this.http.post<Exercise>(this.apiUrl, request);
   }
 
+  
+  /** DELETE /SoloFit/api/exercises/{id} - removes an exercise from the database. */
+  deleteExercise(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
   /** Adds an exercise with the next free id. Blank names are ignored. */
   addExercise(name: string): void {
     const trimmed = name.trim();
