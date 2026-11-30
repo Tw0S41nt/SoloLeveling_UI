@@ -3,35 +3,20 @@
 
   <app-body-part-filter />
 
-  <div class="add-exercise">
-    <input
-      type="text"
-      placeholder="New exercise name"
-      aria-label="New exercise name"
-      [value]="newExerciseName()"
-      (input)="onNameInput($event)"
-      (keydown.enter)="addExercise()"
-    />
-    <button type="button" [disabled]="!newExerciseName().trim()" (click)="addExercise()">
-      Add Exercise
-    </button>
-  </div>
+  <app-exercise-form (created)="onCreated()" />
 
   @if (loadError()) {
     <p class="error">Couldn't load exercises. Make sure the SoloFit API is running on port 8080.</p>
   } @else if (!loaded()) {
     <p class="status">Loading exercises…</p>
-  } @else if (totalCount() > 0) {
-    <p class="count">{{ totalCount() }} exercises available</p>
+  } @else if (exercises().length > 0) {
+    <p class="count">{{ exercises().length }} exercises available</p>
   } @else {
     <p class="status">No exercises yet. Add one above.</p>
   }
 
   <div class="grid">
     @for (exercise of exercises(); track exercise.exerciseId) {
-      <app-exercise-detail-card [exercise]="exercise" />
-    }
-    @for (exercise of addedExercises(); track exercise.exerciseId) {
       <app-exercise-detail-card [exercise]="exercise" />
     }
   </div>

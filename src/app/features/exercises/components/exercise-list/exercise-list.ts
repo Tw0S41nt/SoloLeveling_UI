@@ -1,13 +1,14 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { catchError, of, tap } from 'rxjs';
+import { Component, inject, signal } from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of, switchMap, tap } from 'rxjs';
 import { ExerciseService } from '../../../../services/exercise.service';
 import { BodyPartFilter } from '../../../../shared/components/body-part-filter/body-part-filter';
 import { Exercise } from '../../../../shared/models/exercise.model';
 import { ExerciseDetailCard } from '../exercise-detail-card/exercise-detail-card';
+import { ExerciseForm } from '../exercise-form/exercise-form';
 
 @Component({
-  imports: [BodyPartFilter, ExerciseDetailCard],
+  imports: [BodyPartFilter, ExerciseDetailCard, ExerciseForm],
   selector: 'app-exercise-list',
   styleUrl: './exercise-list.scss',
   templateUrl: './exercise-list.html',
@@ -15,34 +16,37 @@ import { ExerciseDetailCard } from '../exercise-detail-card/exercise-detail-card
 export class ExerciseList {
   private readonly exerciseService = inject(ExerciseService);
 
+  /** Bumping this number makes the list fetch again from the API. */
+  private readonly reloadTrigger = signal(0);
+
   protected readonly loaded = signal(false);
   protected readonly loadError = signal(false);
 
-  /** Exercises fetched from the API. Starts as [] until the response arrives. */
+  /** Exercises from the API. Starts as [] and is re-fetched after every create or delete. */
   readonly exercises = toSignal(
-    this.exerciseService.getExercises().pipe(
-      tap(() => this.loaded.set(true)),
-      catchError(() => {
-        this.loadError.set(true);
-        return of<Exercise[]>([]);
-      }),
+    toObservable(this.reloadTrigger).pipe(
+      switchMap(() =>
+        this.exerciseService.getExercises().pipe(
+          tap(() => {
+            this.loaded.set(true);
+            this.loadError.set(false);
+          }),
+          catchError(() => {
+            this.loadError.set(true);
+            return of<Exercise[]>([]);
+          }),
+        ),
+      ),
     ),
     { initialValue: [] },
   );
 
-  protected readonly addedExercises = this.exerciseService.addedExercises;
-  protected readonly totalCount = computed(
-    () => this.exercises().length + this.addedExercises().length,
-  );
-
-  protected readonly newExerciseName = signal('');
-
-  protected onNameInput(event: Event): void {
-    this.newExerciseName.set((event.target as HTMLInputElement).value);
+  protected reload(): void {
+    this.reloadTrigger.update((count) => count + 1);
   }
 
-  protected addExercise(): void {
-    this.exerciseService.addExercise(this.newExerciseName());
-    this.newExerciseName.set('');
+  /** Called when the form saves an exercise. */
+  protected onCreated(): void {
+    this.reload();
   }
 }

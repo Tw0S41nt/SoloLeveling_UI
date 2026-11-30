@@ -4,6 +4,8 @@ import { TestBed } from '@angular/core/testing';
 
 import { ExerciseService } from './exercise.service';
 
+const URL = 'http://localhost:8080/SoloFit/api/exercises';
+
 describe('ExerciseService', () => {
   let service: ExerciseService;
   let httpTesting: HttpTestingController;
@@ -22,27 +24,40 @@ describe('ExerciseService', () => {
     let result: unknown;
     service.getExercises().subscribe((exercises) => (result = exercises));
 
-    const request = httpTesting.expectOne('http://localhost:8080/SoloFit/api/exercises');
+    const request = httpTesting.expectOne(URL);
     expect(request.request.method).toBe('GET');
     request.flush([{ exerciseId: 1, name: 'Bench Press' }]);
 
     expect(result).toEqual([{ exerciseId: 1, name: 'Bench Press' }]);
   });
 
-  it('should give added exercises ids after the fetched ones', () => {
-    service.getExercises().subscribe();
-    httpTesting.expectOne('http://localhost:8080/SoloFit/api/exercises').flush([
-      { exerciseId: 1, name: 'Bench Press' },
-      { exerciseId: 4, name: 'Overhead Press' },
-    ]);
+  it('should POST a new exercise to the API', () => {
+    const body = {
+      name: 'Deadlift',
+      description: null,
+      bodyPart: 'Back',
+      primaryMuscle: 'Hamstrings',
+      secondaryMuscle: null,
+    };
+    let result: unknown;
+    service.createExercise(body).subscribe((exercise) => (result = exercise));
 
-    service.addExercise('  Deadlift  ');
+    const request = httpTesting.expectOne(URL);
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual(body);
+    request.flush({ exerciseId: 5, ...body });
 
-    expect(service.addedExercises()).toEqual([{ exerciseId: 5, name: 'Deadlift' }]);
+    expect(result).toEqual({ exerciseId: 5, ...body });
   });
 
-  it('should ignore blank names', () => {
-    service.addExercise('   ');
-    expect(service.addedExercises().length).toBe(0);
+  it('should DELETE an exercise by id', () => {
+    let done = false;
+    service.deleteExercise(5).subscribe(() => (done = true));
+
+    const request = httpTesting.expectOne(`${URL}/5`);
+    expect(request.request.method).toBe('DELETE');
+    request.flush(null, { status: 204, statusText: 'No Content' });
+
+    expect(done).toBe(true);
   });
 });
