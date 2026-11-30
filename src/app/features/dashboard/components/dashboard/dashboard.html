@@ -1,1 +1,42 @@
-<p>dashboard works!</p>
+<main class="dashboard-page">
+  <!-- Top Row: Weekly Schedule + Create Button + Goal Card -->
+  <section class="top-row">
+    <div class="schedule-area">
+      <app-weekly-schedule [templates]="templates()" />
+    </div>
+
+    <div class="action-area">
+      <a routerLink="/templates/new" class="create-btn">
+        CREATE WORKOUT TEMPLATE
+      </a>
+    </div>
+
+    <div class="goal-area">
+      <app-goal-card [goal]="user()?.goal ?? ''" />
+    </div>
+  </section>
+
+  <!-- Bottom Row: Templates Grid -->
+  <section class="templates-section">
+    <div class="section-header">
+      <h2>TEMPLATES</h2>
+    </div>
+
+    @if (loading()) {
+      <p class="status-text">Loading templates...</p>
+    } @else if (errorMessage()) {
+      <p class="error-text">{{ errorMessage() }}</p>
+    } @else if (templates().length === 0) {
+      <p class="status-text">No workout templates yet.</p>
+    } @else {
+      <div class="templates-grid">
+        @for (tmpl of templates(); track tmpl.templateId) {
+          <app-template-card
+            [template]="tmpl"
+            (selected)="onTemplateSelected($event)"
+          />
+        }
+      </div>
+    }
+  </section>
+</main>

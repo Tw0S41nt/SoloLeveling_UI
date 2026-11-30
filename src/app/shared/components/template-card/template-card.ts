@@ -1,9 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, input, output } from '@angular/core';
+import { Template } from '../../models/template.model';
 
 @Component({
-  imports: [],
   selector: 'app-template-card',
-  styleUrl: './template-card.scss',
+  standalone: true,
   templateUrl: './template-card.html',
+  styleUrl: './template-card.scss',
 })
-export class TemplateCard {}
+export class TemplateCardComponent {
+  template = input.required<Template>();
+  selected = output<Template>();
+}

@@ -1,0 +1,28 @@
+.template-card {
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background-color: #0f172a;
+  color: #f8fafc;
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+
+  &:hover {
+    border-color: #dc2626;
+    transform: translateY(-2px);
+  }
+}
+
+h4 {
+  margin: 0 0 10px;
+  color: #f87171;
+}
+
+ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+}

@@ -1,1 +1,8 @@
-<p>template-card works!</p>
+<article class="template-card" (click)="selected.emit(template())">
+  <h4>{{ template().dayOfWeek }}</h4>
+  <ul>
+    @for (ex of template().exercises; track ex.exerciseId) {
+      <li>{{ ex.name }}</li>
+    }
+  </ul>
+</article>
