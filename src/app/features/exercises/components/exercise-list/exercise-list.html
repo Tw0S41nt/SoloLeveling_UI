@@ -1,0 +1,27 @@
+<section class="exercise-list">
+  <h2>Exercise Library</h2>
+
+  <app-body-part-filter />
+
+  <app-exercise-form (created)="onCreated()" />
+  
+  @if (actionError()) {
+    <p class="error">{{ actionError() }}</p>
+  }
+
+  @if (loadError()) {
+    <p class="error">Couldn't load exercises. Make sure the SoloFit API is running on port 8080.</p>
+  } @else if (!loaded()) {
+    <p class="status">Loading exercises…</p>
+  } @else if (exercises().length > 0) {
+    <p class="count">{{ exercises().length }} exercises available</p>
+  } @else {
+    <p class="status">No exercises yet. Add one above.</p>
+  }
+
+  <div class="grid">
+    @for (exercise of exercises(); track exercise.exerciseId) {
+      <app-exercise-detail-card [exercise]="exercise" (remove)="onDelete(exercise)" />
+    }
+  </div>
+</section>
