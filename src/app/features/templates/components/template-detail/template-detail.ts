@@ -55,7 +55,7 @@ export class TemplateDetailComponent {
         }));
         this.exercises.set(fallbackExercises);
 
-        // Enrich with full exercise details if /api/exercises/:id is available
+        
         tmpl.exercises.forEach((ex, index) => {
           this.http
             .get<Exercise>(`http://localhost:8080/SoloFit/api/exercises/${ex.exerciseId}`)
@@ -68,7 +68,7 @@ export class TemplateDetailComponent {
                 });
               },
               error: () => {
-                // Keep summary fallback if endpoint isn't needed or returns 404
+                
               },
             });
         });
