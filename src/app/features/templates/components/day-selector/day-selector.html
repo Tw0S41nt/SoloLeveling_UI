@@ -1,0 +1,11 @@
+<h3>Select Workout Day</h3>
+
+<select
+  #daySelect
+  [value]="selectedDay()"
+  (change)="selectedDay.set(daySelect.value)">
+
+  @for (day of days; track day) {
+    <option [value]="day">{{ day }}</option>
+  }
+</select>
