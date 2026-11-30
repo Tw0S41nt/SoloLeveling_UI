@@ -1,0 +1,46 @@
+<form class="exercise-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <h3>Add an exercise</h3>
+
+  <div class="fields">
+    <label class="field wide">
+      <span>Name <span class="required">*</span></span>
+      <input type="text" formControlName="name" placeholder="e.g. Deadlift" />
+      @if (form.controls.name.touched && form.controls.name.invalid) {
+        <small class="hint">Name is required (up to 50 characters).</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Body part</span>
+      <select formControlName="bodyPart">
+        <option value="">Select…</option>
+        @for (part of bodyParts; track part) {
+          <option [value]="part">{{ part }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Primary muscle</span>
+      <input type="text" formControlName="primaryMuscle" placeholder="e.g. Hamstrings" />
+    </label>
+
+    <label class="field">
+      <span>Secondary muscle</span>
+      <input type="text" formControlName="secondaryMuscle" placeholder="e.g. Glutes" />
+    </label>
+
+    <label class="field wide">
+      <span>Description</span>
+      <textarea formControlName="description" rows="2" placeholder="How to do it"></textarea>
+    </label>
+  </div>
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  <button type="submit" [disabled]="form.invalid || submitting()">
+    {{ submitting() ? 'Saving…' : 'Add Exercise' }}
+  </button>
+</form>
