@@ -12,3 +12,12 @@ export interface Exercise {
   primaryMuscle?: string | null;
   secondaryMuscle?: string | null;
 }
+
+/** Body for POST /SoloFit/api/exercises */
+export interface ExerciseRequest {
+  name: string;
+  description: string | null;
+  bodyPart: string | null;
+  primaryMuscle: string | null;
+  secondaryMuscle: string | null;
+}

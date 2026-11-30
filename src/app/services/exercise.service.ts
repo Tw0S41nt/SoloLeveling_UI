@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
-import { Exercise } from '../shared/models/exercise.model';
+import { Exercise, ExerciseRequest } from '../shared/models/exercise.model';
 
 /** Loads exercises from the SoloFit API and keeps track of ones added in the UI. */
 @Injectable({ providedIn: 'root' })
@@ -26,6 +26,12 @@ export class ExerciseService {
         );
       }),
     );
+  }
+
+  
+  /** POST /SoloFit/api/exercises - saves a new exercise and returns it with its new id. */
+  createExercise(request: ExerciseRequest): Observable<Exercise> {
+    return this.http.post<Exercise>(this.apiUrl, request);
   }
 
   /** Adds an exercise with the next free id. Blank names are ignored. */
