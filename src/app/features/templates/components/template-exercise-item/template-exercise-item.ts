@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { Exercise } from '../../../../shared/models/exercise.model';
+import { ExerciseDetail } from '../../../../shared/models/exercise.model';
 
 @Component({
   selector: 'app-template-exercise-item',
@@ -8,5 +8,5 @@ import { Exercise } from '../../../../shared/models/exercise.model';
   styleUrl: './template-exercise-item.scss',
 })
 export class TemplateExerciseItemComponent {
-  exercise = input.required<Exercise>();
+  exercise = input.required<ExerciseDetail>();
 }

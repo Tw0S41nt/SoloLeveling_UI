@@ -3,7 +3,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { TemplateService } from '../../../../services/template';
 import { Template } from '../../../../shared/models/template.model';
-import { Exercise } from '../../../../shared/models/exercise.model';
+import { ExerciseDetail } from '../../../../shared/models/exercise.model';
 import { TemplateCardComponent } from '../../../../shared/components/template-card/template-card';
 import { TemplateExerciseItemComponent } from '../template-exercise-item/template-exercise-item';
 
@@ -21,7 +21,7 @@ export class TemplateDetailComponent {
   private templateService = inject(TemplateService);
 
   template = signal<Template | null>(null);
-  exercises = signal<Exercise[]>([]);
+exercises = signal<ExerciseDetail[]>([]);
   otherTemplates = signal<Template[]>([]);
   loading = signal<boolean>(true);
   errorMessage = signal<string>('');
@@ -49,16 +49,16 @@ export class TemplateDetailComponent {
         this.template.set(tmpl);
 
         // Start with summary items so exercises display right away
-        const fallbackExercises: Exercise[] = tmpl.exercises.map((ex) => ({
-          exerciseId: ex.exerciseId,
-          name: ex.name,
+        const fallbackExercises: ExerciseDetail[] = tmpl.exercises.map((ex) => ({
+        exerciseId: ex.exerciseId,
+        name: ex.name,
         }));
         this.exercises.set(fallbackExercises);
 
         
         tmpl.exercises.forEach((ex, index) => {
           this.http
-            .get<Exercise>(`http://localhost:8080/SoloFit/api/exercises/${ex.exerciseId}`)
+            .get<ExerciseDetail>(`http://localhost:8080/SoloFit/api/exercises/${ex.exerciseId}`)
             .subscribe({
               next: (fullEx) => {
                 this.exercises.update((current) => {

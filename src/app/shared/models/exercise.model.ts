@@ -16,7 +16,8 @@ export interface ExerciseDto {
   primaryMuscle: string;
   secondaryMuscle: string | null;
 }
-export interface Exercise {
+
+export interface ExerciseDetail {
   exerciseId: number;
   name: string;
   description?: string;

@@ -12,9 +12,7 @@ export class TemplateService {
   private readonly defaultUserId = 1;
 
   getTemplates(): Observable<Template[]> {
-    return this.http.get<Template[]>(
-      `${this.baseUrl}/allTemplates?user_id=${this.defaultUserId}`
-    );
+    return this.http.get<Template[]>(this.baseUrl);
   }
 
   getTemplateById(id: number): Observable<Template> {
