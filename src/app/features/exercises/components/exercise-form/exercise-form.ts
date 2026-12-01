@@ -17,7 +17,8 @@ export class ExerciseForm {
   /** Fires with the saved exercise so the parent can refresh its list. */
   readonly created = output<Exercise>();
 
-  protected readonly bodyParts = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Core'];
+  // protected readonly bodyParts = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Core'];
+  protected readonly bodyParts = ['Upper', 'Lower'];
   protected readonly submitting = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
 
