@@ -3,11 +3,12 @@ import { RouterOutlet } from '@angular/router';
 import { TemplateService } from './services/template';
 import { UserService } from './services/user';
 import { Footer } from './shared/components/footer/footer';
+import { Navbar } from './shared/components/navbar/navbar';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, Footer],
+  imports: [RouterOutlet, Footer, Navbar],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

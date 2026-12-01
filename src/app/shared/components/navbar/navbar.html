@@ -1,0 +1,22 @@
+<header class="navbar">
+  <div class="navbar-container">
+    <a routerLink="/dashboard" class="navbar-brand">
+      SoloFit<span class="accent">.</span>
+    </a>
+
+    <nav class="navbar-links" aria-label="Main navigation">
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Dashboard
+      </a>
+      <a routerLink="/exercises" routerLinkActive="active">
+        Exercises
+      </a>
+      <a routerLink="/templates/new" routerLinkActive="active">
+        New Template
+      </a>
+    </nav>
+  </div>
+</header>
