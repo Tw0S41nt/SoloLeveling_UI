@@ -43,16 +43,17 @@
 .templates-section {
   .section-header {
     display: inline-block;
-    border: 1px solid #334155;
-    background-color: #0f172a;
-    padding: 8px 20px;
+    // border: 1px solid #334155;
+    // background-color: #0f172a;
+    padding: 0px 0;
     border-radius: 6px;
     margin-bottom: 20px;
 
     h2 {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 1.2rem;
       letter-spacing: 0.05em;
+      font-weight: 500px;
     }
   }
 }
@@ -71,3 +72,7 @@
   color: #2563eb;
 }
 
+::ng-deep body {
+  background-color: #080d1a;
+  color: #f8fafc;
+}
