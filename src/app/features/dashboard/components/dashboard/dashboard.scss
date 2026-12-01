@@ -26,7 +26,7 @@
   display: inline-block;
   padding: 14px 20px;
   border-radius: 999px;
-  background-color: #dc2626;
+  background-color: #2563eb;
   color: #ffffff;
   font-weight: 700;
   font-size: 0.85rem;
@@ -36,7 +36,7 @@
   transition: background-color 0.2s;
 
   &:hover {
-    background-color: #b91c1c;
+    background-color: #2a3d67;
   }
 }
 
@@ -68,5 +68,5 @@
 }
 
 .error-text {
-  color: #f87171;
+  color: #2563eb;
 }
