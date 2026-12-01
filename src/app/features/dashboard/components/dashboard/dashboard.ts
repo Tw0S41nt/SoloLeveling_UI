@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TemplateService } from '../../../../services/template';
 import { UserService } from '../../../../services/user';
@@ -25,10 +25,49 @@ export class DashboardComponent implements OnInit {
   private userService = inject(UserService);
   private router = inject(Router);
 
+  private readonly dayOrder = [
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday',
+  ];
+
   user = signal<User | null>(null);
-  templates = signal<Template[]>([]);
+  private rawTemplates = signal<Template[]>([]);
   loading = signal<boolean>(true);
   errorMessage = signal<string>('');
+
+  templates = computed<Template[]>(() => {
+    const grouped = new Map<string, Template>();
+
+    for (const tmpl of this.rawTemplates()) {
+      const key = tmpl.dayOfWeek.trim().toLowerCase();
+      const existing = grouped.get(key);
+
+      if (!existing) {
+        grouped.set(key, {
+          ...tmpl,
+          exercises: [...tmpl.exercises],
+        });
+      } else {
+        const seenIds = new Set(existing.exercises.map((ex) => ex.exerciseId));
+        for (const ex of tmpl.exercises) {
+          if (!seenIds.has(ex.exerciseId)) {
+            seenIds.add(ex.exerciseId);
+            existing.exercises.push(ex);
+          }
+        }
+      }
+    }
+
+    return Array.from(grouped.values()).sort(
+      (a, b) =>
+        this.dayOrder.indexOf(a.dayOfWeek) - this.dayOrder.indexOf(b.dayOfWeek)
+    );
+  });
 
   ngOnInit(): void {
     this.userService.getCurrentUser().subscribe({
@@ -38,7 +77,7 @@ export class DashboardComponent implements OnInit {
 
     this.templateService.getTemplates().subscribe({
       next: (list) => {
-        this.templates.set(list);
+        this.rawTemplates.set(list);
         this.loading.set(false);
       },
       error: (err) => {
