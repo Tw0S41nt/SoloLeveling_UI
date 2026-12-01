@@ -1,0 +1,66 @@
+.app-footer {
+  width: 100%;
+  margin-top: auto;
+  background: #111827;
+  color: #d1d5db;
+  border-top: 1px solid #263244;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 20px;
+}
+
+.footer-brand {
+  margin-bottom: 28px;
+}
+
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: #ffffff;
+}
+
+.brand-dot {
+  color: #2563eb;
+}
+
+.brand-tagline {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid #263244;
+}
+
+.footer-copy,
+.footer-message {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.footer-message {
+  color: #2563eb;
+}
+
+@media (max-width: 600px) {
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .footer-content {
+    padding: 26px 20px 18px;
+  }
+}
