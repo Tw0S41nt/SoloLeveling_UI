@@ -1,7 +1,6 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { of, tap, catchError, forkJoin, map } from 'rxjs';
+import { of, catchError, forkJoin, switchMap, throwError } from 'rxjs';
 
 import { TemplateService } from '../../services/template';
 import { DaySelector } from '../day-selector/day-selector';
@@ -9,6 +8,8 @@ import { SelectedExerciseList } from '../selected-exercise-list/selected-exercis
 
 import { Exercise } from '../../../../shared/models/exercise.model';
 import { TemplateRequest } from '../../../../shared/models/workout-template.model';
+
+const dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 @Component({
   selector: 'app-template-form',
@@ -32,22 +33,13 @@ export class TemplateForm {
   userId = signal(1);
 
   saving = signal(false);
-  loading = signal(this.templateId() !== null);
+  loading = signal(false);
   loadFailed = signal(false);
   exercisesLoadFailed = signal(false);
   message = signal('');
 
   // Get available exercises from the database
-  public availableExercises = toSignal(
-    this.templateService.getExercises().pipe(
-      catchError(error => {
-        console.error('Unable to load exercises:', error);
-        this.exercisesLoadFailed.set(true);
-        return of([]);
-      })
-    ),
-    { initialValue: [] }
-  );
+  public availableExercises = signal<Exercise[]>([]);
 
   // Exercise filters
   filter = signal<'All' | 'Upper' | 'Lower'>('All');
@@ -63,48 +55,62 @@ export class TemplateForm {
     )
   );
 
-  // Load an existing template when editing
-  public currentTemplate = toSignal(
-    this.templateId() !== null
-      ? forkJoin({
-          template: this.templateService.getTemplate(
-            this.templateId()!
+  constructor() {
+    this.loadTemplateForDay(this.selectedDay(), this.templateId());
+  }
+
+  onDayChange(day: string) {
+    if (this.loading() || this.saving()) return;
+    this.selectedDay.set(day);
+    this.loadTemplateForDay(day);
+  }
+
+  private loadTemplateForDay(day: string, routeId: number | null = null) {
+    this.loading.set(true);
+    this.loadFailed.set(false);
+    this.exercisesLoadFailed.set(false);
+    this.message.set('');
+    this.templateId.set(null);
+    this.templateService.selectedExercises.set([]);
+
+    forkJoin({
+      template: routeId !== null
+        ? this.templateService.getTemplate(routeId)
+        : this.templateService.getTemplates().pipe(
+            switchMap(templates => of(templates.find(template =>
+              template.dayOfWeek.toLowerCase() === day.toLowerCase() &&
+              template.userId === this.userId()
+            ) ?? null))
           ),
-          exercises: this.templateService.getExercises()
-        }).pipe(
-          tap(({ template, exercises }) => {
-
-            this.selectedDay.set(template.dayOfWeek);
-            this.userId.set(template.userId);
-
-            const selected = exercises.filter(exercise =>
-              template.exercises.some(
-                item => String(item.exerciseId) === exercise.id
-              )
-            );
-
-            this.templateService.selectedExercises.set(selected);
-
-            this.loading.set(false);
-          }),
-          map(({ template }) => template),
-          catchError(error => {
-            console.error('Unable to load template:', error);
-
-            this.loading.set(false);
-            this.loadFailed.set(true);
-            this.message.set('Unable to load template.');
-
-            return of(null);
-          })
-        )
-      : of(null).pipe(
-          tap(() => {
-            this.templateService.selectedExercises.set([]);
-          })
-        ),
-    { initialValue: null }
-  );
+      exercises: this.templateService.getExercises().pipe(
+        catchError(error => {
+          this.exercisesLoadFailed.set(true);
+          return throwError(() => error);
+        })
+      )
+    }).subscribe({
+      next: ({ template, exercises }) => {
+        this.availableExercises.set(exercises);
+        if (template) {
+          this.templateId.set(template.templateId);
+          this.selectedDay.set(dayNames.find(name =>
+            name.toLowerCase() === template.dayOfWeek.toLowerCase()
+          ) ?? template.dayOfWeek);
+          this.userId.set(template.userId);
+          this.templateService.selectedExercises.set(exercises.filter(exercise =>
+            template.exercises.some(item => String(item.exerciseId) === exercise.id)
+          ));
+        }
+        this.loading.set(false);
+      },
+      error: error => {
+        console.error('Unable to load template:', error);
+        this.loading.set(false);
+        this.loadFailed.set(true);
+        this.message.set('Unable to load template. Select a day to retry.');
+      }
+    });
+  }
 
   // Add an exercise to the template
   addExercise(exercise: Exercise) {
@@ -151,11 +157,17 @@ export class TemplateForm {
 
     console.log('Sending template:', request);
 
-    const id = this.templateId();
-
-    const request$ = id !== null
-      ? this.templateService.updateTemplate(id, request)
-      : this.templateService.createTemplate(request);
+    const request$ = this.templateService.getTemplates().pipe(
+      switchMap(templates => {
+        const existing = templates.find(template =>
+          template.dayOfWeek.toLowerCase() === request.dayOfWeek.toLowerCase() &&
+          template.userId === request.userId
+        );
+        return existing
+          ? this.templateService.updateTemplate(existing.templateId, request)
+          : this.templateService.createTemplate(request);
+      })
+    );
 
     this.saving.set(true);
     this.message.set('');

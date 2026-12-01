@@ -1,4 +1,4 @@
-import { Component, model } from '@angular/core';
+import { Component, model, input } from '@angular/core';
 
 @Component({
   selector: 'app-day-selector',
@@ -8,6 +8,7 @@ import { Component, model } from '@angular/core';
 })
 export class DaySelector {
   selectedDay = model('Monday');
+  disabled = input(false);
 
   days = [
     'Monday',

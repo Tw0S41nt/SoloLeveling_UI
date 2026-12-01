@@ -3,6 +3,7 @@
 <select
   #daySelect
   [value]="selectedDay()"
+  [disabled]="disabled()"
   (change)="selectedDay.set(daySelect.value)">
 
   @for (day of days; track day) {
