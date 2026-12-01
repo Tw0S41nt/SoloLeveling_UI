@@ -1,10 +1,10 @@
 .card {
   height: 100%;
   padding: 1rem 1.25rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  background: #ffffff;
-  color: #1e293b;
+  border: 1px solid var(--sf-border);
+  border-radius: 8px;
+  background: var(--sf-card);
+  color: var(--sf-text);
   box-shadow: 0 1px 3px rgb(30 41 59 / 8%);
   box-sizing: border-box;
   display: flex;
@@ -18,7 +18,7 @@ h3 {
 
 .body-part {
   margin: 0 0 0.75rem;
-  color: #313131;
+  color: var(--sf-muted);
   font-size: 0.9rem;
 }
 
@@ -34,11 +34,11 @@ h3 {
   padding: 0.2rem 0.65rem;
   border: 1px solid #60a5fa;
   border-radius: 999px;
-  color: #2563eb;
+  color: #93c5fd;
   font-size: 0.8rem;
 
   &.primary {
-    border-color: #2563eb;
+    border-color: #93c5fd;
     background: #2563eb;
     color: #ffffff;
   }
@@ -51,16 +51,20 @@ h3 {
   padding: 0.35rem 1rem;
   border: 1px solid #ef4444;
   border-radius: 999px;
-  background: #ffffff;
-  color: #b91c1c;
+  background: var(--sf-card);
+  color: #fca5a5;
   font-size: 0.85rem;
   cursor: pointer;
 
   &:hover {
-    background: #fef2f2;
+    background: #301b26;
   }
 }
 
 .muscles {
   margin-bottom: 0.75rem;
 }
+
+h3 { color: var(--sf-blue); font-size: 1.05rem; }
+.muscles { flex-wrap: wrap; }
+.delete { border-radius: 6px; }

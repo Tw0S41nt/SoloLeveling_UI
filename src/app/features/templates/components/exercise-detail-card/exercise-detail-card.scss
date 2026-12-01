@@ -1,0 +1,6 @@
+:host { display: block; }
+div { padding: 16px; background: var(--sf-card); border: 1px solid var(--sf-border); border-radius: 8px; }
+h4 { color: var(--sf-blue); margin: 0 0 8px; }
+p { color: var(--sf-muted); margin: 0 0 12px; }
+button { background: transparent; color: #fca5a5; border: 1px solid #ef4444; border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+button:hover { background: #301b26; }

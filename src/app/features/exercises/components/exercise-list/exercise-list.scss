@@ -1,9 +1,8 @@
 .exercise-list {
-  max-width: 960px;
+  max-width: 1230px;
   margin: 0 auto;
-  padding: 2rem 1rem;
-  color: #1e293b;
-  font-family: system-ui, sans-serif;
+  padding: 24px;
+  color: var(--sf-text);
 }
 
 h2 {
@@ -12,17 +11,17 @@ h2 {
 }
 
 .count {
-  color: #313131;
+  color: var(--sf-muted);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
 }
 
 .status {
-  color: #313131;
+  color: var(--sf-muted);
   font-style: italic;
 }
 
@@ -30,6 +29,6 @@ h2 {
   padding: 0.75rem 1rem;
   border: 1px solid #ef4444;
   border-radius: 8px;
-  background: #fef2f2;
-  color: #b91c1c;
+  background: #301b26;
+  color: #fca5a5;
 }

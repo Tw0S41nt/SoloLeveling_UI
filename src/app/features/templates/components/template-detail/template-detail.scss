@@ -1,5 +1,5 @@
 .template-detail-page {
-  max-width: 1000px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 24px;
   color: #f8fafc;
@@ -70,6 +70,6 @@
 .other-templates-section {
   h2 {
     margin: 0 0 16px;
-    color: #0f172a;
+    color: var(--sf-text);
   }
 }

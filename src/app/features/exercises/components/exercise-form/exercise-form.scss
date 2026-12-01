@@ -1,10 +1,10 @@
 .exercise-form {
   margin: 1.5rem 0;
   padding: 1.25rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  background: #f8fafc;
-  color: #1e293b;
+  border: 1px solid var(--sf-border);
+  border-radius: 8px;
+  background: var(--sf-card);
+  color: var(--sf-text);
 }
 
 h3 {
@@ -32,7 +32,7 @@ h3 {
   select,
   textarea {
     padding: 0.55rem 0.9rem;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--sf-border);
     border-radius: 8px;
     font: inherit;
     font-weight: 400;
@@ -47,7 +47,7 @@ h3 {
 .required,
 .hint,
 .error {
-  color: #b91c1c;
+  color: #fca5a5;
 }
 
 .hint {
@@ -58,7 +58,7 @@ button {
   margin-top: 1rem;
   padding: 0.65rem 1.5rem;
   border: none;
-  border-radius: 999px;
+  border-radius: 6px;
   background: #2563eb;
   color: #ffffff;
   font-size: 1rem;
@@ -80,3 +80,8 @@ button {
     grid-template-columns: 1fr;
   }
 }
+.field input, .field select, .field textarea {
+  background: var(--sf-bg); color: var(--sf-text); min-width: 0;
+}
+.field textarea { resize: vertical; }
+h3 { color: var(--sf-blue); }

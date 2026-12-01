@@ -4,8 +4,8 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
-//   background-color: #080d1a;
-//   color: #f8fafc;
+  background-color: #080d1a;
+color: #f8fafc;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -14,3 +14,13 @@ a {
   color: inherit;
   text-decoration: none;
 }
+:root {
+  color-scheme: dark;
+  --sf-bg: #080d1a;
+  --sf-card: #0f172a;
+  --sf-border: #334155;
+  --sf-blue: #2563eb;
+  --sf-text: #f8fafc;
+  --sf-muted: #94a3b8;
+}
+button, input, select, textarea { font-family: inherit; }

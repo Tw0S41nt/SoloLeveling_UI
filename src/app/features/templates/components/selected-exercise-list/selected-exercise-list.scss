@@ -1,0 +1,3 @@
+:host { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+h3, :host > p { grid-column: 1 / -1; margin: 0; }
+:host > p { color: var(--sf-muted); }
