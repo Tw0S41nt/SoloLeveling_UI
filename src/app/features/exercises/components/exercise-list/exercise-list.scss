@@ -32,3 +32,16 @@ h2 {
   background: #301b26;
   color: #fca5a5;
 }
+.top-bar {
+  margin-bottom: 20px;
+}
+
+.back-link {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

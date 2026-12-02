@@ -1,5 +1,5 @@
 import { Component, inject, signal, computed } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { of, catchError, forkJoin, switchMap, throwError } from 'rxjs';
 
 import { TemplateService } from '../../services/template';
@@ -14,7 +14,7 @@ const dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Satur
 @Component({
   selector: 'app-template-form',
   standalone: true,
-  imports: [DaySelector, SelectedExerciseList],
+  imports: [RouterLink, DaySelector, SelectedExerciseList],
   templateUrl: './template-form.html',
   styleUrl: './template-form.scss'
 })

@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import { Component, inject, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { catchError, of, switchMap, tap } from 'rxjs';
@@ -8,7 +9,7 @@ import { ExerciseDetailCard } from '../exercise-detail-card/exercise-detail-card
 import { ExerciseForm } from '../exercise-form/exercise-form';
 
 @Component({
-  imports: [BodyPartFilter, ExerciseDetailCard, ExerciseForm],
+  imports: [RouterLink, BodyPartFilter, ExerciseDetailCard, ExerciseForm],
   selector: 'app-exercise-list',
   styleUrl: './exercise-list.scss',
   templateUrl: './exercise-list.html',
